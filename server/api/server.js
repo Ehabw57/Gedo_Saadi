@@ -20,9 +20,13 @@ mongoose
   .catch((err) => console.log(err));
 
 const { engine } = require("express-handlebars");
+// const indexPath = path.join(__dirname, "../public/index.html");
+// let indexHTML = fs.readFileSync(indexPath, "utf-8");
 const indexPath = path.join(__dirname, "../public/index.html");
-let indexHTML = fs.readFileSync(indexPath, "utf-8");
-
+let indexHTML = "";
+if (fs.existsSync(indexPath)) {
+  indexHTML = fs.readFileSync(indexPath, "utf-8");
+}
 app.engine(
   "hbs",
   engine({
@@ -30,7 +34,7 @@ app.engine(
     defaultLayout: "main",
     layoutsDir: path.join(__dirname, "../views/layouts"),
     partialsDir: path.join(__dirname, "../views/partial"),
-  })
+  }),
 );
 app.set("view engine", "hbs");
 app.set("views", path.join(__dirname, "../views"));
@@ -41,14 +45,28 @@ app.use(express.static(path.join(__dirname, "../public")));
 app.use("/product", ProductRouter);
 app.use("/category", CategoryRouter);
 
+// app.get("/admin", (req, res) => {
+//   console.log("Admin route accessed");
+//   const updatedIndex = indexHTML.replace(
+//     "__SERVERDATA__",
+//     `"${process.env.APIURL}"`,
+//   );
+//   res.send(updatedIndex);
+// });
 app.get("/admin", (req, res) => {
   console.log("Admin route accessed");
-  const updatedIndex = indexHTML.replace(
-    "__SERVERDATA__",
-    `"${process.env.APIURL}"`
-  );
-  res.send(updatedIndex);
+  if (indexHTML) {
+    const updatedIndex = indexHTML.replace(
+      "__SERVERDATA__",
+      `"${process.env.APIURL}"`,
+    );
+    res.send(updatedIndex);
+  } else {
+    res.status(503).json({
+      error: "Admin dashboard not available",
+      message: "Please build the client first: cd client && npm run build",
+    });
+  }
 });
-
 module.exports = app;
 module.exports.handler = serverless(app);

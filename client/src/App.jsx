@@ -9,7 +9,7 @@ import Layout from "./layouts/Layout";
 function App() {
   const router = createBrowserRouter([
     {
-      path: "/admin",
+      path: "/",
       element: <Layout />,
       children: [
         { index: true, element: <Home /> },
