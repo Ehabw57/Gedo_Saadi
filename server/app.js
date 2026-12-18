@@ -30,18 +30,18 @@ app.engine(
     partialsDir: path.join(__dirname, "views", "partial"),
   })
 );
+app.use(cors());
 app.set("view engine", "hbs");
 app.set("views", path.join(__dirname, "views"));
+app.use("/", viewRoutes);
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.json());
-app.use(cors());
 app.use("/product", ProductRouter);
 app.use("/category", CategoryRouter);
-app.use("/view", viewRoutes);
 
-app.get("/", (req, res) => {
+app.get("/admin", (req, res) => {
   try {
-    res.sendFile(path.join(__dirname, "..", "dist", "index.html"));
+    res.sendFile(path.join(__dirname, "public", "index.html"));
   } catch (error) {
     res.status(500).send(error.message);
   }
