@@ -9,7 +9,11 @@
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
     <script>
-      window.SERVERDATA = __SERVERDATA__;
+      // window.SERVERDATA = __SERVERDATA__;
+      window.SERVERDATA =
+        typeof __SERVERDATA__ !== "undefined"
+          ? __SERVERDATA__
+          : "http://localhost:3000";
     </script>
   </body>
 </html>
