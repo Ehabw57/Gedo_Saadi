@@ -1,3 +1,186 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-cream font-readex text-ink antialiased;
+    line-height: 1.7;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-cairo;
+    line-height: 1.35;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid #d0a551;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* عرض المحتوى: 1200px أو عرض الشاشة ناقص الهوامش */
+  .wrap {
+    width: min(1200px, 100% - 40px);
+    margin-inline: auto;
+  }
+  @media (max-width: 680px) {
+    .wrap {
+      width: calc(100% - 32px);
+    }
+  }
+
+  /* الخط الدهبي تحت العناوين (يتغير بالمتغيرات --w و --mt) */
+  .title-line::after {
+    content: "";
+    display: block;
+    width: var(--w, 56px);
+    height: 4px;
+    border-radius: 4px;
+    background: #d0a551;
+    margin-top: var(--mt, 10px);
+  }
+
+  /* الشعار */
+  .brand {
+    @apply flex items-center gap-2.5 font-cairo font-black text-primary-deep;
+    font-size: 1.55rem;
+  }
+  .brand .dot {
+    @apply h-3 w-3 flex-none rounded-full bg-gold;
+    box-shadow: 0 0 0 5px rgba(208, 165, 81, 0.18);
+  }
+  .brand em {
+    @apply not-italic text-primary;
+  }
+  @media (max-width: 680px) {
+    .brand {
+      font-size: 1.32rem;
+    }
+  }
+
+  /* زرار "تواصل معنا" */
+  .btn-contact {
+    @apply inline-flex min-h-[44px] items-center gap-2 rounded-full border-[1.5px] border-primary bg-white px-[22px] py-[9px] text-[.95rem] font-semibold text-primary-dark transition-colors hover:bg-primary hover:text-white;
+  }
+  .btn-contact svg {
+    @apply h-[18px] w-[18px] flex-none;
+  }
+  @media (max-width: 680px) {
+    .btn-contact {
+      @apply px-4 py-2 text-[.9rem];
+    }
+  }
+
+  /* الدايرة اللي فيها السهم في الكاردات */
+  .arrow {
+    @apply grid h-[38px] w-[38px] flex-none place-items-center rounded-full bg-primary-soft text-primary transition-colors;
+  }
+  .arrow svg {
+    @apply h-[17px] w-[17px];
+  }
+  @media (max-width: 680px) {
+    .arrow {
+      @apply h-[34px] w-[34px];
+    }
+  }
+
+  /* شكل الكارد المشترك بين الفئات والمنتجات */
+  .card-box {
+    @apply block overflow-hidden rounded-[20px] border border-line bg-white text-right shadow-card transition duration-[250ms] hover:-translate-y-1.5 hover:shadow-lift;
+  }
+
+  /* الهيرو: الصورة بنسبتها الأصلية، والنص فوقها بمقاسات نسبية لعرض الصورة (cqw)
+     فالتركيبة كلها بتصغر وتكبر مع الصورة ومفيش حاجة بتتقص أو بتتحرك */
+  .hero-poster {
+    position: relative;
+    container-type: inline-size;
+    background: linear-gradient(135deg, #faf8f6, #ece4ee);
+  }
+  .hero-poster--empty {
+    aspect-ratio: 1600 / 700; /* لحد ما الصورة تتحط */
+  }
+  /* مكان النص = المساحة البيضا الفاضية في يمين الصورة. لو غيرت الصورة عدّل الأرقام دي */
+  .hero-copy {
+    position: absolute;
+    top: 11%;
+    right: 5%;
+    width: 40%;
+    text-align: right;
+    color: #3e2a44;
+  }
+  .hero-kicker {
+    font-size: max(1.1cqw, 11px);
+    font-weight: 600;
+    color: #b98c3c;
+    margin-bottom: 0.5cqw;
+  }
+  .hero-title {
+    @apply font-cairo font-black;
+    font-size: max(3cqw, 13px);
+    line-height: 1.3;
+  }
+  .hero-title span {
+    color: #b98c3c;
+  }
+  .hero-lead {
+    font-size: max(1.25cqw, 12px);
+    font-weight: 300;
+    line-height: 1.8;
+    color: #554d5e;
+    margin: 1cqw 0 1.6cqw;
+  }
+  .hero-btn {
+    @apply inline-flex items-center font-cairo font-extrabold transition-colors;
+    gap: 0.8cqw;
+    margin-top: 1.2cqw;
+    font-size: max(1.3cqw, 10px);
+    padding: max(0.8cqw, 6px) max(2.2cqw, 14px);
+    border-radius: 999px;
+    background: #d0a551;
+    color: #3a2a10;
+  }
+  .hero-btn:hover {
+    background: #b98c3c;
+    color: #fff;
+  }
+  .hero-btn svg {
+    width: max(1.5cqw, 11px);
+    height: max(1.5cqw, 11px);
+  }
+  /* الشاشات الصغيرة: المساحة الفاضية بتضيق، فنخبّي الجمل الصغيرة ونسيب العنوان والزرار */
+  @container (max-width: 900px) {
+    .hero-kicker,
+    .hero-lead {
+      display: none;
+    }
+    .hero-btn {
+      margin-top: max(1cqw, 6px);
+    }
+  }
+
+  /* آخر فئة لو العدد فردي تاخد الصف كله في الموبايل */
+  @media (max-width: 680px) {
+    .cat-grid > a:nth-child(odd):last-child {
+      grid-column: span 2;
+    }
+    .cat-grid > a:nth-child(odd):last-child .ph {
+      aspect-ratio: 21 / 9;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

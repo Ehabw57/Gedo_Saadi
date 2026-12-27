@@ -1,4 +1,4 @@
-<h1
+{{!-- <h1
   class="text-3xl font-bold mt-8 text-center break-words whitespace-normal px-4"
 >
   {{category.name}}
@@ -63,4 +63,106 @@
       ← العودة إلى الفئات
     </a>
   </div>
-{{/if}}
+{{/if}} --}}
+
+<div class="wrap">
+  <div class="pb-2 pt-10">
+    <nav
+      class="mb-1 flex flex-wrap items-center gap-2 text-[.92rem] text-muted"
+      aria-label="مسار التنقل"
+    >
+      <a
+        href="/"
+        class="py-1.5 font-semibold text-primary hover:text-primary-dark hover:underline"
+      >الرئيسية</a>
+      <span class="font-bold text-gold-dark" aria-hidden="true">‹</span>
+      <a
+        href="/#categories"
+        class="py-1.5 font-semibold text-primary hover:text-primary-dark hover:underline"
+      >الأقسام</a>
+      <span class="font-bold text-gold-dark" aria-hidden="true">‹</span>
+      <span class="font-semibold text-primary-deep">{{category.name}}</span>
+    </nav>
+    <a
+      href="/#categories"
+      class="inline-flex items-center gap-2 px-0.5 py-2 text-[.95rem] font-semibold text-primary hover:text-primary-dark"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        class="h-[17px] w-[17px]"
+      ><path d="M4 12h16m0 0-6-6m6 6-6 6" /></svg>
+      العودة للأقسام
+    </a>
+    <h1
+      class="title-line mt-1.5 text-[clamp(1.7rem,3.4vw,2.4rem)] font-black text-primary-deep [--mt:12px]"
+    >{{category.name}}</h1>
+    <p class="mt-3 text-[.96rem] text-muted">تصفح منتجات قسم
+      {{category.name}}
+      واضغط على أي منتج لعرض تفاصيله</p>
+  </div>
+
+  {{#if products.length}}
+    <div
+      class="grid grid-cols-4 gap-[22px] pb-[76px] pt-[30px] tab:grid-cols-3 mob:grid-cols-2 mob:gap-3.5 mob:pb-14"
+    >
+      {{#each products}}
+        <a
+          href="/product/{{this._id}}"
+          class="card-box group flex flex-col"
+          aria-label="{{this.name}} - عرض التفاصيل"
+        >
+          <span class="block aspect-square overflow-hidden bg-primary-soft">
+            <img
+              src="{{this.cardImage}}"
+              alt="{{this.name}}"
+              loading="lazy"
+              class="h-full w-full object-cover transition-transform duration-[450ms] group-hover:scale-[1.06]"
+            />
+          </span>
+          <span
+            class="flex flex-1 flex-col gap-1.5 px-[18px] pb-[18px] pt-4 mob:px-3.5 mob:pb-[15px] mob:pt-[13px]"
+          >
+            <h3
+              class="text-[1.05rem] font-extrabold text-primary-deep mob:text-[.98rem]"
+            >{{this.name}}</h3>
+            {{#if this.description}}
+              <p
+                class="line-clamp-2 text-[.9rem] font-light leading-[1.65] text-muted mob:text-[.84rem]"
+              >{{this.description}}</p>
+            {{/if}}
+            <span
+              class="mt-auto flex items-center justify-between gap-2.5 border-t border-line pt-3.5 text-[.95rem] font-semibold text-primary"
+            >
+              <span>عرض التفاصيل</span>
+              <span
+                class="arrow !h-[34px] !w-[34px] group-hover:bg-gold group-hover:text-white"
+              ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                ><path d="M20 12H4m0 0 6-6m-6 6 6 6" /></svg></span>
+            </span>
+          </span>
+        </a>
+      {{/each}}
+    </div>
+  {{else}}
+    <div class="py-16 text-center">
+      <p class="mb-6 text-xl text-muted">لا توجد منتجات في هذا القسم حاليًا 😔</p>
+      <a
+        href="/#categories"
+        class="inline-flex min-h-[44px] items-center rounded-full bg-primary px-6 py-2.5 font-semibold text-white transition-colors hover:bg-primary-dark"
+      >← العودة للأقسام</a>
+    </div>
+  {{/if}}
+</div>
