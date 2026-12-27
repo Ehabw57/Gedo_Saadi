@@ -1,4 +1,4 @@
-<h1
+{{!-- <h1
   class="text-3xl font-bold mt-8 text-center break-words whitespace-normal px-4"
 >تسوق جميع الفئات</h1>
 
@@ -38,4 +38,148 @@
     </p>
 
   </div>
-{{/if}}
+{{/if}} --}}
+{{! ************************************************** }}
+{{!-- <section>
+  <div
+    class="hero-overlay relative flex min-h-[500px] items-center overflow-hidden bg-gradient-to-br from-primary-deep via-primary-dark to-primary tablet:min-h-[440px] mob:min-h-[420px] mob:items-end"
+  >
+    {{#if heroImage}}
+      <img
+        src="{{heroImage}}"
+        alt=""
+        class="absolute inset-0 h-full w-full object-cover object-center"
+        fetchpriority="high"
+      />
+    {{/if}}
+    <div
+      class="hero-text relative z-[2] max-w-[560px] px-[52px] py-14 text-white tablet:px-[34px] tablet:py-11 mob:px-6 mob:pb-[34px] mob:pt-[30px]"
+    >
+      <p class="mb-2.5 text-[.95rem] font-semibold text-gold">السعدي برينت
+        للطباعة والهدايا والمذكرات التعليمية</p>
+      <h1 class="text-[clamp(2rem,4.6vw,3.3rem)] font-black">هديتك المميزة…<br
+        />بتصميمك
+        <span class="text-gold">أنت</span></h1>
+      <p
+        class="mb-[30px] mt-4 max-w-[46ch] text-[1.08rem] font-light text-white/90"
+      >
+        بنطبع المذكرات التعليمية ألوان بسعر جميل، وبنطبع صورتك أو تصميمك على
+        التيشيرتات والمجات والهودي والتابلوهات وهدايا تذكارية تفضل مع اللي
+        بتحبهم.
+      </p>
+      <a
+        href="#categories"
+        class="inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-gold px-8 py-[13px] font-cairo text-[1.02rem] font-extrabold text-[#3a2a10] transition hover:-translate-y-0.5 hover:bg-gold-dark hover:text-white"
+      >
+        تصفح الأقسام
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          class="h-[18px] w-[18px]"
+        ><path d="M12 4v16m0 0 6-6m-6 6-6-6" /></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="categories" class="pb-[76px] pt-16 tablet:pb-14 tablet:pt-12">
+  <div class="wrap">
+    <div class="mb-[30px] flex items-end justify-between gap-4">
+      <h2
+        class="title-line text-[clamp(1.6rem,3vw,2.1rem)] font-black text-primary-deep"
+      >أقسامنا</h2>
+      <p class="text-[.95rem] text-muted">اختار القسم وتصفح منتجاته</p>
+    </div>
+
+    {{#if categories.length}}
+      <div
+        class="cat-grid grid grid-cols-3 gap-[22px] mob:grid-cols-2 mob:gap-3.5"
+      >
+        {{#each categories}}
+          <a
+            href="/category/{{this._id}}/products"
+            class="card-box group"
+            aria-label="قسم {{this.name}} - عرض المنتجات"
+          >
+            <span class="ph block aspect-[4/3] overflow-hidden bg-primary-soft">
+              <img
+                src="{{this.cardImage}}"
+                alt="{{this.name}}"
+                loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-[450ms] group-hover:scale-[1.06]"
+              />
+            </span>
+            <span
+              class="flex items-center justify-between gap-2.5 px-[18px] py-4 mob:px-3.5 mob:py-[13px]"
+            >
+              <h3
+                class="text-[1.12rem] font-extrabold text-primary-deep mob:text-base"
+              >{{this.name}}</h3>
+              <span
+                class="arrow group-hover:bg-gold group-hover:text-white"
+              ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                ><path d="M20 12H4m0 0 6-6m-6 6 6 6" /></svg></span>
+            </span>
+          </a>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="py-16 text-center text-xl text-muted">لا توجد أقسام حاليًا 😔</p>
+    {{/if}}
+  </div>
+</section> --}}
+<section class="hero-poster {{#unless heroImage}}hero-poster--empty{{/unless}}">
+  {{#if heroImage}}
+    {{!-- الصورة بتتعرض كاملة بنسبتها الأصلية (من غير قص) والنص فوق المساحة الفاضية فيها --}}
+    <img src="{{heroImage}}" alt="السعدي برينت للطباعة والهدايا" class="block h-auto w-full" fetchpriority="high" />
+  {{/if}}
+
+  <div class="hero-copy">
+    <p class="hero-kicker">طباعة وهدايا ومذكرات تعليمية</p>
+    <h1 class="hero-title">هديتك المميزة…<br />بتصميمك <span>أنت</span></h1>
+    <p class="hero-lead">مذكرات تعليمية ألوان بسعر جميل، وطباعة صورتك أو تصميمك على التيشيرتات والمجات والتابلوهات والهدايا.</p>
+    <a href="#categories" class="hero-btn">
+      تصفح الأقسام
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
+    </a>
+  </div>
+</section>
+
+<section id="categories" class="pb-[76px] pt-16 tablet:pb-14 tablet:pt-12">
+  <div class="wrap">
+    <div class="mb-[30px] flex items-end justify-between gap-4">
+      <h2 class="title-line text-[clamp(1.6rem,3vw,2.1rem)] font-black text-primary-deep">أقسامنا</h2>
+      <p class="text-[.95rem] text-muted">اختار القسم وتصفح منتجاته</p>
+    </div>
+
+    {{#if categories.length}}
+      <div class="cat-grid grid grid-cols-3 gap-[22px] mob:grid-cols-2 mob:gap-3.5">
+        {{#each categories}}
+          <a href="/category/{{this._id}}/products" class="card-box group" aria-label="قسم {{this.name}} - عرض المنتجات">
+            <span class="ph block aspect-[4/3] overflow-hidden bg-primary-soft">
+              <img src="{{this.cardImage}}" alt="{{this.name}}" loading="lazy" class="h-full w-full object-cover transition-transform duration-[450ms] group-hover:scale-[1.06]" />
+            </span>
+            <span class="flex items-center justify-between gap-2.5 px-[18px] py-4 mob:px-3.5 mob:py-[13px]">
+              <h3 class="text-[1.12rem] font-extrabold text-primary-deep mob:text-base">{{this.name}}</h3>
+              <span class="arrow group-hover:bg-gold group-hover:text-white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m0 0 6-6m-6 6 6 6"/></svg></span>
+            </span>
+          </a>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="py-16 text-center text-xl text-muted">لا توجد أقسام حاليًا 😔</p>
+    {{/if}}
+  </div>
+</section>
