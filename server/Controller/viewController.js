@@ -147,7 +147,8 @@ const { waLink } = require("../Utils/whatsapp");
    ============================================================ */
 const HERO_IMAGE_URL =
   process.env.HERO_IMAGE_URL ||
-  "https://res.cloudinary.com/dyscwm2od/image/upload/v1798321894/alsaady_print_vbgyeq.jpg";
+  "https://res.cloudinary.com/dnwysflof/image/upload/v1798578676/alsaady_print_hero.jpg";
+// "https://res.cloudinary.com/dyscwm2od/image/upload/v1798321894/alsaady_print_vbgyeq.jpg";
 
 const SITE_NAME = "السعدي برينت";
 

@@ -1,4 +1,43 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
+
+const MAX_SIDE = 1600; // أكبر ضلع للصورة بعد التصغير (كفاية جدًا لعرض الموقع)
+const QUALITY = 0.82;
+
+// بتصغّر الصورة في المتصفح قبل الرفع (عشان طلب الرفع على فيرسال ميعديش ~4.5 ميجا).
+// لو فشلت لأي سبب بترجّع الملف الأصلي زي ما هو.
+async function compressImage(file) {
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type))
+    return file;
+  try {
+    const bitmap = await createImageBitmap(file, {
+      imageOrientation: "from-image",
+    });
+    const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+    const width = Math.round(bitmap.width * scale);
+    const height = Math.round(bitmap.height * scale);
+
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff"; // خلفية بيضا للصور الشفافة (PNG) لأن JPG مش بيدعم الشفافية
+    ctx.fillRect(0, 0, width, height);
+    ctx.drawImage(bitmap, 0, 0, width, height);
+    bitmap.close?.();
+
+    const blob = await new Promise((resolve) =>
+      canvas.toBlob(resolve, "image/jpeg", QUALITY),
+    );
+    // لو مفيش تصغير ومفيش مكسب في الحجم، نسيب الأصلي
+    if (!blob || (scale === 1 && blob.size >= file.size)) return file;
+
+    return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", {
+      type: "image/jpeg",
+    });
+  } catch {
+    return file;
+  }
+}
 
 // كل عنصر في القائمة:
 // { key, kind: "old" | "new", src, publicId?, file? }
@@ -6,21 +45,30 @@ import { useRef } from "react";
 // أول عنصر في القائمة = صورة كارد المنتج (الغلاف).
 export default function MultiImageUpload({ images, onChange, max = 8 }) {
   const inputRef = useRef(null);
+  const [processing, setProcessing] = useState(false);
 
-  const addFiles = (fileList) => {
-    const room = max - images.length;
+  // آخر قيمة للصور (عشان لو ضفت صور مرتين ورا بعض ما يضيعش حاجة أثناء التصغير)
+  const latest = useRef(images);
+  latest.current = images;
+
+  const addFiles = async (fileList) => {
+    const room = max - latest.current.length;
     const files = Array.from(fileList)
       .filter((f) => f.type.startsWith("image/"))
       .slice(0, Math.max(room, 0));
     if (files.length === 0) return;
 
-    const added = files.map((file) => ({
+    setProcessing(true);
+    const compressed = await Promise.all(files.map(compressImage));
+    setProcessing(false);
+
+    const added = compressed.map((file) => ({
       key: `new-${file.name}-${file.size}-${Math.random().toString(36).slice(2)}`,
       kind: "new",
       src: URL.createObjectURL(file),
       file,
     }));
-    onChange([...images, ...added]);
+    onChange([...latest.current, ...added].slice(0, max));
   };
 
   const handleFileChange = (e) => {
@@ -102,11 +150,16 @@ export default function MultiImageUpload({ images, onChange, max = 8 }) {
           {canAdd && (
             <button
               type="button"
+              disabled={processing}
               onClick={() => inputRef.current.click()}
-              className="aspect-square flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 text-gray-500 hover:border-blue-400 hover:text-blue-600 transition"
+              className="aspect-square flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 text-gray-500 hover:border-blue-400 hover:text-blue-600 transition disabled:opacity-60"
             >
-              <span className="text-3xl leading-none">+</span>
-              <span className="text-sm mt-1">إضافة صور</span>
+              <span className="text-3xl leading-none">
+                {processing ? "…" : "+"}
+              </span>
+              <span className="text-sm mt-1">
+                {processing ? "جاري تجهيز الصور" : "إضافة صور"}
+              </span>
             </button>
           )}
         </div>

@@ -143,10 +143,12 @@
 <section class="hero-poster {{#unless heroImage}}hero-poster--empty{{/unless}}">
   {{#if heroImage}}
     {{!-- الصورة بتتعرض كاملة بنسبتها الأصلية (من غير قص) والنص فوق المساحة الفاضية فيها --}}
+    <a href="#categories" class="block w-full cursor-pointer" aria-label="تصفح الأقسام">
     <img src="{{heroImage}}" alt="السعدي برينت للطباعة والهدايا" class="block h-auto w-full" fetchpriority="high" />
+    </a>
   {{/if}}
 
-  <div class="hero-copy">
+  {{!-- <div class="hero-copy">
     <p class="hero-kicker">طباعة وهدايا ومذكرات تعليمية</p>
     <h1 class="hero-title">هديتك المميزة…<br />بتصميمك <span>أنت</span></h1>
     <p class="hero-lead">مذكرات تعليمية ألوان بسعر جميل، وطباعة صورتك أو تصميمك على التيشيرتات والمجات والتابلوهات والهدايا.</p>
@@ -154,7 +156,7 @@
       تصفح الأقسام
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
     </a>
-  </div>
+  </div> --}}
 </section>
 
 <section id="categories" class="pb-[76px] pt-16 tablet:pb-14 tablet:pt-12">

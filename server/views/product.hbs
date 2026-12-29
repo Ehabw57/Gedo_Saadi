@@ -42,7 +42,7 @@
       <span class="mb-4 inline-block rounded-full bg-primary-soft px-4 py-[5px] text-[.85rem] font-semibold text-primary-dark">{{category.name}}</span>
       <h1 class="title-line text-[clamp(1.8rem,3.6vw,2.6rem)] font-black text-primary-deep [--mt:14px] [--w:64px]">{{product.name}}</h1>
       {{#if product.description}}
-        <p class="mt-[22px] max-w-[52ch] whitespace-pre-line text-[1.05rem] font-light leading-[1.95] text-[#554d5e]">{{product.description}}</p>
+        <p class="mt-[22px] w-full max-w-[52ch] whitespace-pre-line break-words text-[1.05rem] font-light leading-[1.95] text-[#554d5e]">{{product.description}}</p>
       {{/if}}
       <a
         href="{{orderUrl}}"
